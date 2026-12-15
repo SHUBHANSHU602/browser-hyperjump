@@ -99,6 +99,9 @@ export class HttpCache {
     this.#permanentRedirectLifetime = options.permanentRedirectLifetime ?? 86_400;
     this.#heuristic = options.heuristic;
     this.#maxBodySize = options.maxBodySize ?? MAX_BODY_SIZE;
+    if (Number.isNaN(this.#maxBodySize) || this.#maxBodySize < 0) {
+      throw RangeError("maxBodySize must be a non-negative number");
+    }
     this.#now = options.now ?? Date.now;
     this.#onStoreError = options.onStoreError ?? (() => {});
   }

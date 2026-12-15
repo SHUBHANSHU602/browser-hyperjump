@@ -630,6 +630,23 @@ describe("the HTTP cache", () => {
   });
 
   describe("maxBodySize", () => {
+    test("NaN is a RangeError", () => {
+      expect(() => new HttpCache(defaultTransport(), { maxBodySize: NaN })).to.throw(RangeError);
+    });
+
+    test("a negative size is a RangeError", () => {
+      expect(() => new HttpCache(defaultTransport(), { maxBodySize: -1 })).to.throw(RangeError);
+    });
+
+    test("negative Infinity is a RangeError", () => {
+      expect(() => new HttpCache(defaultTransport(), { maxBodySize: -Infinity })).to.throw(RangeError);
+    });
+
+    test("zero and Infinity are valid limits", () => {
+      expect(() => new HttpCache(defaultTransport(), { maxBodySize: 0 })).not.to.throw();
+      expect(() => new HttpCache(defaultTransport(), { maxBodySize: Infinity })).not.to.throw();
+    });
+
     /**
      * A cacheable response without a `Content-Length`, whose body is 100
      * chunks of 1024 bytes, read only as they're pulled
